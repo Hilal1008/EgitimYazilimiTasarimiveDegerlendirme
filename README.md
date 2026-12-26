@@ -1,4 +1,5 @@
-# 10. sınıf coğrafya dersi doğal sistemler ve süreçler ünitesinde yer alan:
+# 10. sınıf coğrafya dersi içerik paketi
+10. sınıf coğrafya dersi doğal sistemler ve süreçler ünitesinde yer alan:
 COĞ.10.3.1. Yerkürenin tektonik yapısını çözümleyebilme
 a) Levha tektoniğine neden olan süreçleri belirler.
 b) Yeryüzü şekilleri ile levha tektoniği arasındaki ilişkiyi belirler.
