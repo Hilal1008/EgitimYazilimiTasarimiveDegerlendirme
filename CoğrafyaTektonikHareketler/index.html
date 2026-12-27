@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tektonik Laboratuvar — 5E İnteraktif Coğrafya</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="top-bar">
+    <div class="brand">
+      <span class="brand-badge">COĞ.10.3.1</span>
+      <h1>Tektonik Laboratuvar</h1>
+    </div>
+
+    <nav class="step-nav" aria-label="5E Öğrenme Aşamaları">
+      <button type="button" class="step-btn active" data-step="engage">
+        <span class="step-num">1</span> Giriş
+      </button>
+      <button type="button" class="step-btn" data-step="explore">
+        <span class="step-num">2</span> Keşfetme
+      </button>
+      <button type="button" class="step-btn" data-step="explain">
+        <span class="step-num">3</span> Açıklama
+      </button>
+      <button type="button" class="step-btn" data-step="elaborate">
+        <span class="step-num">4</span> Derinleştirme
+      </button>
+      <button type="button" class="step-btn" data-step="evaluate">
+        <span class="step-num">5</span> Değerlendirme
+      </button>
+    </nav>
+
+    <div class="progress-wrapper">
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <span class="progress-label" id="progressLabel">%20</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- =========================================================
+         1. GİRİŞ (Alt Alta Video + İpucu Panosu)
+         ========================================================= -->
+    <section id="step-engage" class="stage active">
+      <div class="stage-header">
+        <span class="stage-tag">1. Aşama • Giriş (Engage)</span>
+        <h2>Arda'nın Köyündeki Gizem</h2>
+        <p class="stage-desc">
+          Arda'nın hafta sonu doğa yürüyüşünde karşılaştığı üç ilginç bulguyu izle. Henüz bilimsel terim yok; sadece gözlem ve ilk tahmin!
+        </p>
+      </div>
+
+      <div class="engage-stack">
+        <div class="panel video-panel">
+          <div class="video-header">
+            <span class="story-badge">Giriş Videosu</span>
+            <h3>Arda'nın Köyündeki Gizem</h3>
+          </div>
+
+          <div class="video-wrapper">
+            <iframe
+                src="https://drive.google.com/file/d/1ge8C2LZu4qXyTWyl6UxdLBlAorlVdWVh/preview"
+                width="100%"
+                height="100%"
+                allow="autoplay"
+                allowfullscreen
+                style="border: none;">
+            </iframe>
+          </div>
+          <p class="video-caption">
+            Videoyu dikkatle izle; ardından aşağıdaki İpucu Panosu'na ilk tahminlerini not al.
+          </p>
+        </div>
+
+        <div class="panel">
+          <h3>İpucu Panosu (İlk Tahminlerin)</h3>
+          <p class="panel-sub">
+            Doğru ya da yanlış yok. Sence Arda'nın videoda karşılaştığı bu olayların sebebi ne olabilir?
+          </p>
+
+          <div class="chip-group" id="engageChips">
+            <button type="button" class="clue-chip" data-clue="Eskiden buralar deniz altındaydı.">
+              Eskiden buralar deniz altındaydı
+            </button>
+            <button type="button" class="clue-chip" data-clue="Yer altında dev kırıklar var.">
+              Yer altında dev kırıklar var
+            </button>
+            <button type="button" class="clue-chip" data-clue="Dünya'nın içi çok sıcak ve eriyik halde.">
+              Dünya'nın içi çok sıcak ve eriyik
+            </button>
+            <button type="button" class="clue-chip" data-clue="Eski insanlar taşımış olabilir.">
+              Eski insanlar taşımış olabilir
+            </button>
+            <button type="button" class="clue-chip" data-clue="Kıtalar çok yavaş hareket ediyor.">
+              Kıtalar çok yavaş hareket ediyor
+            </button>
+          </div>
+
+          <label for="engageCustomGuess" class="input-label">Kendi tahminini yaz (isteğe bağlı):</label>
+          <textarea id="engageCustomGuess" rows="3" placeholder="Örn: Bence dağların altında büyük bir basınç var..."></textarea>
+
+          <div class="inline-actions">
+            <button type="button" class="nav-action primary small" id="saveEngageBtn">Tahminimi Panoya Kaydet</button>
+            <span class="save-status" id="engageSaveStatus"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-footer">
+        <button type="button" class="nav-action primary" data-goto="explore">Keşfetmeye Geç →</button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         2. KEŞFETME (Büyütülmüş Dünya Katmanları + Sesli Levha Laboratuvarı)
+         ========================================================= -->
+    <section id="step-explore" class="stage">
+      <div class="stage-header">
+        <span class="stage-tag">2. Aşama • Keşfetme (Explore)</span>
+        <h2>Yerkürenin Katmanları ve Levha Laboratuvarı</h2>
+        <p class="stage-desc">
+          Önce Dünya'nın iç katmanlarını incele, ardından sesli levha laboratuvarında kendi deneylerini çalıştır.
+        </p>
+      </div>
+
+      <!-- Adım 2.1: Büyütülmüş Dünya Katmanları -->
+      <div id="exploreLayersView" class="panel">
+        <div class="layers-layout">
+          <div class="earth-visual">
+           <svg viewBox="0 0 360 360" class="earth-svg" aria-label="Yerkürenin Katmanları">
+              <!-- Yer Kabuğu: Gerçekçi koyu kayaç kahve-gri ve okyanus mavisi sınır -->
+              <circle class="layer-shape" data-layer="crust" cx="180" cy="180" r="168" fill="#5c4a3e" stroke="#1e6fa3" stroke-width="8" />
+              <!-- Manto: Derin magma kırmızısı / kızıl-kahve -->
+              <circle class="layer-shape" data-layer="mantle" cx="180" cy="180" r="142" fill="#b3391e" />
+              <!-- Dış Çekirdek: Eriyik parlak turuncu -->
+              <circle class="layer-shape" data-layer="outerCore" cx="180" cy="180" r="88" fill="#f39c12" />
+              <!-- İç Çekirdek: Yüksek sıcaklıklı akkor sarı -->
+              <circle class="layer-shape" data-layer="innerCore" cx="180" cy="180" r="44" fill="#fff3b0" />
+
+              <text x="180" y="34" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">YER KABUĞU</text>
+              <text x="180" y="76" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700">MANTO</text>
+              <text x="180" y="126" text-anchor="middle" fill="#1a1a1a" font-size="13" font-weight="700">DIŞ ÇEKİRDEK</text>
+              <text x="180" y="185" text-anchor="middle" fill="#1a1a1a" font-size="12" font-weight="700">İÇ ÇEKİRDEK</text>
+            </svg>
+            <p class="svg-hint">İncelemek için katmanların üzerine tıkla</p>
+          </div>
+
+          <div class="layer-info-box">
+            <span class="info-tag">Seçili Katman</span>
+            <h3 id="layerTitle">Yer Kabuğu (Sial / Sima)</h3>
+            <div class="layer-stats">
+              <div class="stat-item">
+                <span>Derinlik</span>
+                <strong id="layerDepth">0 – 70 km</strong>
+              </div>
+              <div class="stat-item">
+                <span>Yoğunluk</span>
+                <strong id="layerDensity">2,7 – 3,3 gr/cm³</strong>
+              </div>
+              <div class="stat-item">
+                <span>Durum</span>
+                <strong id="layerState">Katı</strong>
+              </div>
+            </div>
+            <p id="layerDesc" class="layer-desc">
+              Kıtasal kabuk (Sial) daha kalın ve hafiftir (2,7 gr/cm³); okyanusal kabuk (Sima) ise daha ince ve yoğundur (3,3 gr/cm³).
+            </p>
+
+            <button type="button" class="nav-action primary full-width" id="startLabBtn">
+              Keşfetmeye Başla: Levha Laboratuvarı →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Adım 2.2: Tam Genişlikte Sesli Levha Simülatörü -->
+      <div id="exploreLabView" class="panel sim-panel hidden">
+        <div class="sim-top-controls">
+          <div class="sim-tabs">
+            <button type="button" class="sim-tab active" data-sim="convergent">1. Yaklaşma</button>
+            <button type="button" class="sim-tab" data-sim="divergent">2. Ayrılma</button>
+            <button type="button" class="sim-tab" data-sim="transform">3. Yanal Kayma</button>
+          </div>
+
+          <div class="sub-type" id="convergentSub">
+            <label for="collisionType">Kabuk Türü:</label>
+            <select id="collisionType">
+              <option value="cc">Kıtasal + Kıtasal</option>
+              <option value="oc">Okyanusal + Kıtasal</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="sim-stage" id="simStage">
+          <div class="sky-layer">
+            <span class="sim-status-badge" id="simStatusBadge">Hazır — "Deneyi Çalıştır" butonuna bas</span>
+          </div>
+
+          <div class="plates-layer" id="platesLayer">
+            <div class="plate left-plate" id="leftPlate">
+              <span class="plate-label" id="leftPlateLabel">Kıtasal Levha</span>
+            </div>
+            <div class="center-feature" id="centerFeature"></div>
+            <div class="plate right-plate" id="rightPlate">
+              <span class="plate-label" id="rightPlateLabel">Kıtasal Levha</span>
+            </div>
+          </div>
+
+          <div class="mantle-layer">
+            <div class="convection-arrows">↻ Konveksiyonel Akıntılar (Astenosfer) ↺</div>
+          </div>
+        </div>
+
+        <div class="sim-actions">
+          <button type="button" class="nav-action primary" id="runSimBtn">▶ Deneyi Çalıştır (Sesli)</button>
+          <button type="button" class="nav-action secondary" id="resetSimBtn">Sıfırla</button>
+          <button type="button" class="nav-action secondary" id="backToLayersBtn">← Katmanlara Dön</button>
+          <label class="toggle-chip" style="margin-left:auto;">
+            <input type="checkbox" id="soundToggle" checked />
+            Ses Efekti
+          </label>
+        </div>
+      </div>
+
+      <div class="stage-footer">
+        <button type="button" class="nav-action secondary" data-goto="engage">← Giriş</button>
+        <button type="button" class="nav-action primary" data-goto="explain">Açıklamaya Geç →</button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. AÇIKLAMA (.png Dünya ve Türkiye Haritaları + Zoom + Jeolojik Zamanlar)
+         ========================================================= -->
+    <section id="step-explain" class="stage">
+      <div class="stage-header">
+        <span class="stage-tag">3. Aşama • Açıklama (Explain)</span>
+        <h2>Dünya ve Türkiye'nin Tektonik Yapısı</h2>
+        <p class="stage-desc">
+          Dünya ve Türkiye haritaları üzerindeki <strong>+</strong> ikonlarına tıklayarak kavramları ve fotoğraflarını incele; ardından jeolojik zamanlara yolculuk et.
+        </p>
+      </div>
+
+      <!-- 3.1 Dünya Haritası (.png + Zoom / Sürükleme) -->
+      <div id="explainWorldView" class="panel">
+        <div class="map-toolbar">
+          <div class="filter-group" id="worldFilters">
+            <button type="button" class="filter-btn active" data-filter="all">Tümü</button>
+            <button type="button" class="filter-btn" data-filter="orojenez">Orojenez</button>
+            <button type="button" class="filter-btn" data-filter="volkanizma">Volkanizma</button>
+            <button type="button" class="filter-btn" data-filter="deprem">Deprem & Faylar</button>
+          </div>
+          <button type="button" class="nav-action primary small" id="toTurkeyBtn">
+            Şimdi Türkiye'ye Zoom Yap →
+          </button>
+        </div>
+
+        <div class="jpg-map-container" id="worldMapBox">
+          <div class="map-zoom-controls">
+            <button type="button" id="worldZoomIn" title="Yakınlaştır">+</button>
+            <button type="button" id="worldZoomOut" title="Uzaklaştır">−</button>
+            <button type="button" id="worldZoomReset" title="Sıfırla">⟲</button>
+          </div>
+
+          <div id="worldMapViewport" class="map-viewport">
+            <div id="worldMapInner" class="map-inner">
+              <img src="assets/dunya-harita.png.png" alt="Dünya Siyasi Haritası" class="jpg-map-img" draggable="false" />
+              <div id="worldPinsLayer" class="pins-overlay"></div>
+            </div>
+          </div>
+        </div>
+        <p class="svg-hint">Haritayı sağ üstteki butonlarla veya fare tekerleğiyle yakınlaştırabilir, her <strong>+</strong> ikonuna tıklayarak görsel destekli bilgi penceresini açabilirsin.</p>
+      </div>
+
+      <!-- 3.2 Türkiye Haritası (.png) -->
+      <div id="explainTurkeyView" class="panel hidden">
+        <div class="map-toolbar">
+          <button type="button" class="nav-action secondary small" id="backToWorldBtn">← Dünya Haritasına Dön</button>
+          <button type="button" class="nav-action primary small" id="toTimelineBtn">
+            Sonraki Adıma Geç: Jeolojik Zamanlara Yolculuk →
+          </button>
+        </div>
+
+        <div class="jpg-map-container" id="turkeyExplainBox">
+          <img src="assets/turkiye-harita.png.png" alt="Türkiye Mülki İdare Haritası" class="jpg-map-img" />
+          <div id="turkeyExplainPinsLayer" class="pins-overlay"></div>
+        </div>
+        <p class="svg-hint">Yıldızlı <strong>★ Arda'nın Köyü</strong> pinine tıklayarak girişteki gizemin bilimsel çözümünü görebilirsin.</p>
+      </div>
+
+      <!-- 3.3 Jeolojik Zamanlar -->
+      <div id="explainTimelineView" class="panel hidden">
+        <div class="map-toolbar">
+          <button type="button" class="nav-action secondary small" id="backToTurkeyBtn">← Türkiye Haritasına Dön</button>
+          <span class="story-badge">Aşağı Kaydırarak İncele</span>
+        </div>
+
+        <div class="timeline-track">
+          <article class="timeline-item">
+            <span class="timeline-era">4,6 Milyar – 541 Milyon Yıl Önce</span>
+            <h4>Prekambriyen</h4>
+            <p>İlk kıta çekirdeklerinin, atmosferin, okyanusların ve ilk ilkel canlı yaşamının başladığı üst zamandır.</p>
+          </article>
+          <article class="timeline-item">
+            <span class="timeline-era">541 – 251,9 Milyon Yıl Önce</span>
+            <h4>Paleozoyik</h4>
+            <p>Karalar tek parça hâlinde (<strong>Pangea</strong>) bulunuyordu. İskandinav, Ural ve Appalaş Dağları ile taş kömürü yatakları oluştu.</p>
+          </article>
+          <article class="timeline-item">
+            <span class="timeline-era">251,9 – 66 Milyon Yıl Önce</span>
+            <h4>Mezozoyik</h4>
+            <p>Yer kabuğu parçalanmaya başladı ve <strong>Tethys Denizi</strong> oluştu. Deniz tabanlarında büyük tortullaşma yaşandı.</p>
+          </article>
+          <article class="timeline-item">
+            <span class="timeline-era">66 Milyon Yıl Önce – Günümüz</span>
+            <h4>Senozoyik (Paleojen, Neojen & Kuvaterner)</h4>
+            <p><strong>Alp-Himalaya Orojenezi</strong> tamamlandı; Türkiye'de Kuzey Anadolu ve Toros Dağları yükseldi. Kuvaterner'de ise İstanbul ve Çanakkale Boğazları oluştu.</p>
+          </article>
+        </div>
+      </div>
+
+      <!-- Ortak Bilgi Penceresi (Görsel Destekli Modal) -->
+      <div id="infoModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-card">
+          <div class="modal-header">
+            <span class="info-tag" id="modalTag">Kategori</span>
+            <button type="button" class="modal-close" id="closeModalBtn" aria-label="Kapat">×</button>
+          </div>
+          <h3 id="modalTitle">Başlık</h3>
+          <img id="modalImage" class="modal-img hidden" src="" alt="" />
+          <p id="modalBody" class="modal-body"></p>
+          <div id="modalExtra" class="modal-extra hidden"></div>
+        </div>
+      </div>
+
+      <div class="stage-footer">
+        <button type="button" class="nav-action secondary" data-goto="explore">← Keşfetme</button>
+        <button type="button" class="nav-action primary" data-goto="elaborate">Derinleştirmeye Geç →</button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. DERİNLEŞTİRME (.png Türkiye Haritası & Otomatik Semboller)
+         ========================================================= -->
+    <section id="step-elaborate" class="stage">
+      <div class="stage-header">
+        <span class="stage-tag">4. Aşama • Derinleştirme (Elaborate)</span>
+        <h2>Türkiye Haritasında 3 Karar Senaryosu</h2>
+        <p class="stage-desc">
+          Aşağıdan senaryo seçtiğinde ilgili tektonik semboller harita üzerinde otomatik olarak belirir. Verileri analiz ederek kararını yaz.
+        </p>
+      </div>
+
+      <div class="elaborate-layout">
+        <div class="panel">
+          <div class="map-legend-inline" id="scenarioLegend">
+            Seçili senaryonun sembolleri haritada otomatik gösteriliyor.
+          </div>
+          <div class="jpg-map-container" id="turkeyElaborateBox">
+            <img src="assets/turkiye-harita.png.png" alt="Türkiye Karar Senaryoları Haritası" class="jpg-map-img" />
+            <div id="elaborateOverlayLayer" class="pins-overlay"></div>
+          </div>
+        </div>
+
+        <div class="panel scenarios-panel">
+          <h3>Karar Senaryoları</h3>
+          <div class="scenario-tabs">
+            <button type="button" class="scenario-tab active" data-scenario="s1">Senaryo 1</button>
+            <button type="button" class="scenario-tab" data-scenario="s2">Senaryo 2</button>
+            <button type="button" class="scenario-tab" data-scenario="s3">Senaryo 3</button>
+          </div>
+
+          <div class="scenario-box">
+            <h4 id="scenarioTitle">Jeotermal Enerji Santrali mi, Şehir Hastanesi mi?</h4>
+            <p id="scenarioPrompt" class="scenario-prompt"></p>
+
+            <label class="input-label" for="scenarioAnswer">Senin kararın ve gerekçen:</label>
+            <textarea id="scenarioAnswer" rows="5" placeholder="Haritadaki sembollerden gözlemlediğin verilere dayanarak kararını yaz..."></textarea>
+
+            <div class="inline-actions">
+              <button type="button" class="nav-action primary small full-width" id="saveScenarioBtn">Bu Senaryonun Cevabını Kaydet</button>
+            </div>
+            <span class="save-status" id="scenarioSaveStatus"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-footer">
+        <button type="button" class="nav-action secondary" data-goto="explain">← Açıklama</button>
+        <button type="button" class="nav-action primary" data-goto="evaluate">Değerlendirmeye Geç →</button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. DEĞERLENDİRME (Hikaye Kapanışı + Öz Değerlendirme + En Sonda Karşılaştırma Tablosu)
+         ========================================================= -->
+    <section id="step-evaluate" class="stage">
+      <div class="stage-header">
+        <span class="stage-tag">5. Aşama • Değerlendirme (Evaluate)</span>
+        <h2>Arda'nın Finali ve Öz Değerlendirme</h2>
+        <p class="stage-desc">
+          Hikayemizi sonuca bağla ve bugün öğrendiklerini kendi cümlelerinle değerlendir.
+        </p>
+      </div>
+
+      <div class="engage-stack">
+        <!-- 1. Hikaye Kapanışı -->
+        <div class="panel final-story-panel">
+          <div class="video-header">
+            <span class="story-badge">Hikaye Kapanışı</span>
+            <h3>Arda Köyün Tepesinden Yazıyor</h3>
+          </div>
+
+          <div class="final-image-wrapper">
+            <img src="assets/SonGörsel.jpg" alt="Arda köyün tepesinde" />
+            
+          </div>
+
+          <p class="final-story-text">
+            "Artık her şey yerine oturdu! Dağın tepesinde bulduğum o deniz kabuğu fosili milyonlarca yıl önce Tethys Denizi'nin tabanındaymış; levhaların sıkışıp kıvrılmasıyla (orojenez) bugün bulunduğum dağa kadar yükselmiş. Altımızdan çıkan sıcak su ve çevredeki eski volkanik tepeler ise yer altındaki kırık hatlarının (fayların) ve magmanın izleriymiş. Bugünkü keşfi benimle birlikte tamamladığın için teşekkürler!"
+          </p>
+        </div>
+
+        <!-- 2. Öz Değerlendirme -->
+        <div class="panel">
+          <h3>Bugün Ne Öğrendim? (Öz Değerlendirme)</h3>
+          <p class="panel-sub">
+            Aşağıdaki soruları kendi cümlelerinle yanıtla; hangi kavramları iyi kavradığını ve nerelerde tekrar yapman gerektiğini belirle.
+          </p>
+
+          <div class="self-eval-list">
+            <div class="eval-item">
+              <label class="input-label" for="evalQ1">1. Levhaların hareket etmesini sağlayan temel mekanizmayı (manto / konveksiyonel akıntılar) kendi cümlelerinle nasıl açıklarsın?</label>
+              <textarea id="evalQ1" rows="3"></textarea>
+            </div>
+            <div class="eval-item">
+              <label class="input-label" for="evalQ2">2. Giriş'teki ilk tahmininle şimdi ulaştığın bilimsel açıklama arasında nasıl bir fark var?</label>
+              <textarea id="evalQ2" rows="3"></textarea>
+            </div>
+            <div class="eval-item">
+              <label class="input-label" for="evalQ3">3. Kıvrım/kırık dağları, volkanizma ve depremlerden hangisini en iyi kavradın, hangisinde tekrar yapman gerekir?</label>
+              <textarea id="evalQ3" rows="3"></textarea>
+            </div>
+            <div class="eval-item">
+              <label class="input-label" for="evalQ4">4. Derinleştirme aşamasındaki Türkiye karar senaryolarında hangi harita sembolü kararını en çok etkiledi? Neden?</label>
+              <textarea id="evalQ4" rows="3"></textarea>
+            </div>
+            <div class="eval-item">
+              <label class="input-label" for="evalQ5">5. Yaşadığın şehrin tektonik yapısını ve deprem riskini Arda'ya tek bir paragrafta nasıl anlatırdın?</label>
+              <textarea id="evalQ5" rows="3"></textarea>
+            </div>
+          </div>
+
+          <div class="inline-actions">
+            <button type="button" class="nav-action primary" id="saveEvalBtn">Öz Değerlendirmemi Kaydet</button>
+            <span class="save-status" id="evalSaveStatus"></span>
+          </div>
+        </div>
+
+        <!-- 3. Meraklısına Araştırma Konusu -->
+        <div class="panel bonus-panel">
+          <span class="info-tag">Meraklısına Araştırma Konusu</span>
+          <h4>Yaşadığın İlin Deprem Tehlike Haritasını İncele</h4>
+          <p class="placeholder-text">
+            e-Devlet veya AFAD Türkiye Deprem Tehlike Haritası üzerinden yaşadığın ilin ivme değerini, yakınındaki diri fayları ve acil toplanma alanını araştır.
+          </p>
+        </div>
+
+        <!-- 4. Öz Değerlendirmeden Sonra Gelen Karşılaştırmalı Tablo (En Sonda) -->
+        <div class="panel" id="compareTableWrapper">
+          <h3>İlk Tahminim ve Son Değerlendirmem (Karşılaştırma)</h3>
+          <p class="panel-sub">
+            1. Giriş aşamasındaki İpucu Panosu tahminlerin ile yukarıdaki öz değerlendirme cevaplarını yan yana incele.
+          </p>
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>1. Giriş — İpucu Panosu (İlk Tahminim)</th>
+                <th>5. Değerlendirme — Öz Değerlendirmem (Son Cümlelerim)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td id="tableFirstClues">Seçili ipucu yok.</td>
+                <td id="tableEvalQ1">Henüz cevaplanmadı.</td>
+              </tr>
+              <tr>
+                <td id="tableFirstGuess">Kendi tahmini yazılmadı.</td>
+                <td id="tableEvalQ2">Henüz cevaplanmadı.</td>
+              </tr>
+              <tr>
+                <td class="compare-note">
+                  <strong>Ek Gözlem:</strong> Giriş'teki bu ön bilgilerin üzerine yeni kavramlar eklendi.
+                </td>
+                <td id="tableEvalQ345">Henüz diğer sorular cevaplanmadı.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="stage-footer">
+        <button type="button" class="nav-action secondary" data-goto="elaborate">← Derinleştirme</button>
+        <button type="button" class="nav-action primary" id="finishBtn">Süreci Tamamla</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
